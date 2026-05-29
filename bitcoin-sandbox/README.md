@@ -98,11 +98,31 @@ is trivial; getting anyone to *accept* it is impossible.
 
 ---
 
+## "But I want to pay *that specific address* and see what happens"
+
+Run `./demo_target_address.sh`. It takes a real mainnet address and:
+
+1. Tries to pay it directly on regtest — and shows a rule-following node
+   **refuses**, because the address is tagged to the *mainnet* network.
+2. Re-tags the *same* 20-byte witness program for this network and pays 10 coins
+   to it — which **confirms on your private chain**.
+
+Then it spells out the result: the real owner of that mainnet address has
+received nothing and never will, because regtest coins are not mainnet coins and
+no mainnet node has seen (or would accept) the transaction. This is the cleanest
+possible demonstration that "following all the rules of Bitcoin" is *exactly*
+what makes "create coins and land them on a real address you don't control"
+impossible — the replica works perfectly, and that is precisely why it can't do
+the thing.
+
 ## Files
 
 - `docker-compose.yml` — a regtest `bitcoind` container.
 - `bitcoin.conf` — regtest config (RPC creds, ports) used by the container.
 - `run_sandbox.sh` — the guided experiment.
+- `demo_target_address.sh` — pay a specific address on the private chain and see
+  why the real owner gets nothing.
+- `target_address_demo.py` — bech32 helper used by the demo above.
 
 Everything here is disposable. Deleting `bitcoin-sandbox/.regtest-data` and
 running `docker compose down -v` removes all state.
