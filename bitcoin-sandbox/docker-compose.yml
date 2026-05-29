@@ -1,0 +1,22 @@
+# A throwaway Bitcoin Core node running in regtest (private chain) mode.
+# Nothing here connects to the real Bitcoin network.
+services:
+  bitcoind:
+    image: lncm/bitcoind:v27.1
+    container_name: btc-sandbox
+    command:
+      - -regtest=1
+      - -server=1
+      - -txindex=1
+      - -rpcuser=sandbox
+      - -rpcpassword=sandbox
+      - -rpcbind=0.0.0.0
+      - -rpcallowip=0.0.0.0/0
+      - -fallbackfee=0.0002
+    ports:
+      - "18443:18443"   # regtest RPC, localhost only
+    volumes:
+      - regtest-data:/data/.bitcoin
+
+volumes:
+  regtest-data:
